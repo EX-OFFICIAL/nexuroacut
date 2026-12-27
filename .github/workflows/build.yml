@@ -11,7 +11,7 @@ jobs:
         with: { gradle-version: '8.11.1' }
       - name: Unzip newest project
         run: |
-          zip=$(ls NexoraCut-v*.zip 2>/dev/null | sort -V | tail -1)
+          zip=$(ls NexoraCut.zip 2>/dev/null | sort -V | tail -1)
           if [ -n "$zip" ]; then echo "Using $zip"; unzip -qo "$zip"; fi
       - name: Signing key
         env: { B64: "${{ secrets.SIGN_B64 }}" }
