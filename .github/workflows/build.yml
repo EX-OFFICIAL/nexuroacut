@@ -13,7 +13,14 @@ jobs:
         run: |
           zip=$(ls NexoraCut-v*.zip 2>/dev/null | sort -V | tail -1)
           if [ -n "$zip" ]; then echo "Using $zip"; unzip -qo "$zip"; fi
+      - name: Signing key
+        env: { B64: "${{ secrets.SIGN_B64 }}" }
+        run: |
+          test -n "$B64" || { echo "::error::Add the SIGN_B64 and SIGN_PASS secrets"; exit 1; }
+          echo "$B64" | base64 -d > "$RUNNER_TEMP/sign.p12"
+          echo "SIGN_FILE=$RUNNER_TEMP/sign.p12" >> "$GITHUB_ENV"
       - name: Build
+        env: { SIGN_PASS: "${{ secrets.SIGN_PASS }}" }
         shell: bash
         run: |
           set -o pipefail
